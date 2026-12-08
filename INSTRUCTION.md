@@ -49,8 +49,7 @@ kubelet certificates; use this setup only for the local exercise.
 
 ```bash
 kubectl --context "$CONTEXT" get nodes --show-labels
-kubectl --context "$CONTEXT" get nodes -l app=mysql \
-  -o custom-columns='NAME:.metadata.name,TAINTS:.spec.taints'
+kubectl --context "$CONTEXT" get nodes -l app=mysql -o custom-columns='NAME:.metadata.name,TAINTS:.spec.taints'
 kubectl --context "$CONTEXT" get nodes -l app=todoapp
 kubectl --context "$CONTEXT" get pods -n mysql -l app=mysql -o wide
 kubectl --context "$CONTEXT" get pods -n todoapp -l app=todoapp -o wide
